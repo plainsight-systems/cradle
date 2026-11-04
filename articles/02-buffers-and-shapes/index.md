@@ -841,7 +841,7 @@ The broader repository check remains the same command from the prologue:
 python3 scripts/check_dotnet.py
 ```
 
-It builds the backend variants and runs the CPU-side tests, then restores the platform’s default build. Run the application with your chosen backend afterward to exercise your actual GPU. The two generated-code warnings discussed in lesson 1 remain on the Metal path; we’ll return to them as planned.
+It builds the backend variants and runs the CPU-side tests, then restores the platform’s default build. Run the application with your chosen backend afterward to exercise your actual GPU. The two generated-code warnings discussed in lesson 1 remain on the Metal path; I’ll return to them as planned.
 
 ## Ready for a different operation
 

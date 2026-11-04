@@ -13,7 +13,7 @@ I learned top-down recursive-descent parsing from Jack Crenshaw’s [Let’s Bui
 
 Crenshaw taught by having the reader build and run things. He introduced a piece of the compiler, kept the implementation small enough to follow, and showed how to extend it. He made simplifying assumptions explicit. You could try an input, see what the program did, and have a reason to understand the next change.
 
-That is the approach I want to carry into this series. A transformer has different machinery, but we can still introduce it through small additions to a working program. We can start with values we can check ourselves, explain why an operation is needed, and keep using it as the program grows.
+That is the approach I want to carry into this series. A transformer has different machinery, but I can still introduce it through small additions to a working program. We can start with values we can check ourselves. I’ll explain why an operation is needed, and we’ll keep using it as the program grows.
 
 Both names are deliberate homages. **Let’s Build a Transformer!** borrows the invitation, including the exclamation mark. **Cradle** was Crenshaw’s name for his starter program. It seems a fitting name for the program we will grow here.
 
@@ -25,9 +25,9 @@ We will write the GPU kernels in C#, using ILGPU. A kernel is a function that ru
 
 The first installment will put two arrays on the GPU, add them, and check the values we get back. That gives us the beginnings of the execution path we will keep using. GPU buffers and kernel launches become part of the program before we ask them to carry a transformer. File loading, tokenization, and the code that coordinates those operations will run on the CPU.
 
-We want .NET developers to be able to follow along on Windows, Linux, and Mac. Choosing C# to reach this community means including the different systems people use, and support for all three is part of the goal.
+I want .NET developers to be able to follow along on Windows, Linux, and Mac. Choosing C# to reach this community means including the different systems people use, and support for all three is part of the goal.
 
-Mac takes some extra care. Our tested setup uses a development build of ILGPU to run the C# kernels through Metal, Apple’s GPU programming interface, along with a few workarounds in the code. We will explain those where they matter and document the tested platforms, GPU requirements, and exact versions needed to follow along.
+Mac takes some extra care. The tested setup uses a development build of ILGPU to run the C# kernels through Metal, Apple’s GPU programming interface, along with a few workarounds in the code. I will explain those where they matter and document the tested platforms, GPU requirements, and exact versions needed to follow along.
 
 ## One program, all the way through
 
@@ -35,19 +35,19 @@ Every installment must leave the cradle with a new capability we can run. Matrix
 
 We will use those checks to give the explanations some teeth. A plausible number is not enough to establish that a GPU kernel is correct. For small inputs, we can calculate an expected result independently and compare it with what the kernel returns. As the program grows, we can compare larger pieces against an independent reference.
 
-We will follow Crenshaw’s method here: build a small piece, run it, and understand what it does before extending it. You need to be comfortable programming in C#. You do not need to have studied machine learning or worked through a textbook on linear algebra before starting. We will introduce the GPU concepts and the math when the code needs them, using small examples we can follow together.
+We will follow Crenshaw’s method here: build a small piece, run it, and understand what it does before extending it. You need to be comfortable programming in C#. You do not need to have studied machine learning or worked through a textbook on linear algebra before starting. I will introduce the GPU concepts and the math when the code needs them, using small examples we can follow together.
 
-We will stay out of extended theory and introduce only the math required to understand the pieces we are writing. For a matrix multiplication, that means following which values we multiply and add, and how those values produce one element of the result. When a calculation overflows, we will explain the change that fixes it and check that it preserves the result we wanted. Each explanation has a job in the program we have in front of us.
+I will stay out of extended theory and introduce only the math required to understand the pieces we are writing. For a matrix multiplication, that means following which values we multiply and add, and how those values produce one element of the result. When a calculation overflows, I will explain the change that fixes it, and we’ll check that it preserves the result we wanted. Each explanation has a job in the program we have in front of us.
 
-That also means we will open up the functions we use. Calling an attention function and moving on would leave the interesting part unexplained. We will write its operations, inspect their inputs and outputs, and show how they fit together. By the time we give a piece of code a name and reuse it, we should know what work that name stands for.
+That also means we will open up the functions we use. Calling an attention function and moving on would leave the interesting part unexplained. We will write its operations and inspect their inputs and outputs. I’ll show how they fit together. By the time we give a piece of code a name and reuse it, we should know what work that name stands for.
 
 The goal is an understandable inference engine that runs real model weights. We will use a model that has already been trained. We will get text generation working, then add a cache to reuse earlier calculations, sampling to vary token selection, and support for quantized weights. Performance work comes after we have a working implementation we understand and can measure. A production runtime has a much wider set of obligations than this series can take on.
 
 ## Following along
 
-The series is in preparation. When lessons are published, each will include links to the code at its starting and completed stages. Those snapshots will remain available as the main program moves forward. Setup instructions will accompany the first lesson, including the tested .NET and ILGPU versions and GPU requirements.
+The prologue and first four lessons are published. Each lesson includes links to the code at its starting and completed stages. Those snapshots remain available as the main program moves forward. The prologue covers setup, including the pinned .NET and ILGPU versions; lesson 1 covers GPU selection and requirements.
 
-The [series index]({{< relref "/lessons" >}}) shows the planned route and distinguishes published lessons from work still ahead. The sequence can change as we write and build. Full articles will appear here and on [andrewphunter.com](https://andrewphunter.com/), with both editions coming from the same source.
+The [series index]({{< relref "/lessons" >}}) shows the planned route and distinguishes published lessons from work still ahead. The sequence can change as I write and we build. Full articles appear here and on [andrewphunter.com](https://andrewphunter.com/), with both editions coming from the same source.
 
 ## A little about me
 
