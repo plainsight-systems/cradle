@@ -11,8 +11,8 @@ until it loads real open weights and generates text.
 Named for the "cradle" in Jack Crenshaw's "Let's Build a Compiler!" (1988 to 1995), the starter program his whole
 series grew from.
 
-**Status:** the prologue and lessons 1–3 are published. Lesson 4's code adds row-wise GPU softmax,
-a CPU reference, and maximum subtraction to keep large scores numerically stable; its article is next.
+**Status:** the prologue and lessons 1–4 are published. [Softmax](articles/04-softmax/index.md) adds
+row-wise GPU softmax, a CPU reference, and maximum subtraction to keep large scores numerically stable.
 The matrix multiplication kernel remains in `Kernels` for later lessons. Local experiments have validated
 C# transformer kernels and a complete small model on Apple Silicon through ILGPU's native Metal backend.
 

@@ -4,6 +4,7 @@ This is the authoritative source for "Let's Build a Transformer!". Each installm
 `index.md` and its images. The setup prologue is published in `00-getting-the-cradle-ready/`; lesson 1 is published in `01-the-cradle/`.
 Lesson 2 is published in `02-buffers-and-shapes/`, with runnable, tested increments for building the matrix class.
 Lesson 3 is published in `03-matrix-multiplication/`, with diagrams following the CPU loops and GPU kernel.
+Lesson 4 is published in `04-softmax/`, with six diagrams covering probabilities, the exponential curve, row invocations, and numerical stability.
 
 Use TOML front matter, with an explicit draft flag and publication date:
 
