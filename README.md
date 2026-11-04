@@ -11,9 +11,9 @@ until it loads real open weights and generates text.
 Named for the "cradle" in Jack Crenshaw's "Let's Build a Compiler!" (1988 to 1995), the starter program his whole
 series grew from.
 
-**Status:** the prologue and lessons 1–3 are published. Lesson 2 adds explicit GPU runtime ownership,
-a CPU matrix class, and checked GPU matrix addition. Lesson 3 adds checked matrix and matrix-vector
-multiplication on the GPU, with diagrams tracing the CPU loops and parallel GPU work. Local experiments have validated
+**Status:** the prologue and lessons 1–3 are published. Lesson 4's code adds row-wise GPU softmax,
+a CPU reference, and maximum subtraction to keep large scores numerically stable; its article is next.
+The matrix multiplication kernel remains in `Kernels` for later lessons. Local experiments have validated
 C# transformer kernels and a complete small model on Apple Silicon through ILGPU's native Metal backend.
 
 ## Repository layout
@@ -44,10 +44,16 @@ dotnet run --project src/Cradle -c Release --no-build --no-restore
 On Windows, use `python` if that is your installed Python command. Setup fetches and builds the pinned
 ILGPU source and verifies kernel compilation and execution with a temporary CPU check; first use requires
 internet access. Setup prints `Kernel setup verified: CPU, 1031 checked outputs.` The tests require no GPU.
-The application requires a matching GPU and compares matrix and matrix-vector products against CPU references.
-A successful run checks a 2×2 matrix product (`58, 64, 139, 154`) and a 2×1 matrix-vector product (`14, 32`),
-ending with `All 2 matrix elements match.` The prologue's greeting-only program remains
-available at `lesson-00`, and lesson 1's vector addition is at `lesson-01`.
+The application requires a matching GPU and compares row-wise softmax against a CPU reference.
+A successful run checks rows `[1, 2, 3]` and `[0, 0, 0]`, then the large scores `[1000, 1001, 1002]`.
+The first and large-score rows both produce approximately `[0.0900306, 0.2447285, 0.6652410]`;
+the equal-score row produces one third for each element. Each section prints actual and expected values,
+and a failed comparison exits with a nonzero status. Tests also check known probabilities and guard against
+regressing to the overflowing calculation.
+
+Earlier runnable examples remain available at their lesson tags: the greeting-only baseline at `lesson-00`,
+vector addition at `lesson-01`, matrix addition at `lesson-02`, and matrix/matrix-vector multiplication
+at `lesson-03`. The current executable launches softmax; multiplication remains as reusable kernel source.
 
 The SDK pin is in `global.json`; ILGPU's source revision is in `eng/ILGPU.props`. The setup script uses
 reviewed package lock files for both upstream build dependencies and our projects. See

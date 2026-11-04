@@ -35,6 +35,12 @@ public sealed class Matrix : IEquatable<Matrix>, IEnumerable<float>
         set => _values[GetIndex(row, column)] = value;
     }
 
+    public float[] GetRow(int row)
+    {
+        var start = GetIndex(row, 0);
+        return _values[start .. (start + Columns)];
+    }
+
     public static Matrix Create(int rows, int columns)
     {
         var length = GetLength(rows, columns);

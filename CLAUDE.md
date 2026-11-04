@@ -7,7 +7,9 @@ lesson 1.
 If `CLAUDE.local.md` exists, read it for local working context. That file is ignored by Git and must not be
 committed. Keep machine-specific paths and private editorial material out of tracked files.
 
-The prologue and lessons 1–3 are published. Lesson 3 adds CPU reference multiplication and checked
-GPU matrix and matrix-vector multiplication, with diagrams explaining the loops and GPU invocations.
-See [README.md](README.md) for the layout. The local
-`experiments/` directory is ignored; its programs are feasibility references, not the lesson implementation.
+The prologue and lessons 1–3 are published. Lesson 4's code adds Matrix.GetRow, a CPU softmax reference,
+and a row-wise GPU softmax kernel with maximum subtraction and a numerical regression test. Its article
+remains to be written. Program now demonstrates ordinary and large-score softmax; MultiplyMatrices remains
+in the shared Kernels class for later use. Explain this Program cleanup and kernel extraction in the article.
+See [README.md](README.md) for the layout. The local `experiments/` directory is ignored; its programs
+are feasibility references, not the lesson implementation.

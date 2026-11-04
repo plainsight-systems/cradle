@@ -19,6 +19,22 @@ public class MatrixTests
         Assert.Equal(values, ((IEnumerable)matrix).Cast<float>().ToList());
     }
 
+    [Fact]
+    public void GetRowReturnsAnIndependentCopy()
+    {
+        var matrix = Matrix.FromArray(2, 3,
+        [
+            1, 2, 3,
+            4, 5, 6
+        ]);
+
+        var row = matrix.GetRow(1);
+
+        Assert.Equal(new float[] { 4, 5, 6 }, row);
+        row[0] = 99;
+        Assert.Equal(4f, matrix[1, 0]);
+    }
+
     [Theory]
     [InlineData(0, 3)]
     [InlineData(1, -1)]

@@ -5,25 +5,6 @@ namespace Cradle;
 
 internal static class Program
 {
-    private static void MultiplyMatrices(
-        Index2D index,
-        int sharedDimensions,
-        int rightColumns,
-        ArrayView<float> left,
-        ArrayView<float> right,
-        ArrayView<float> output)
-    {
-        float sum = 0;
-
-        for (int i = 0; i < sharedDimensions; i++)
-        {
-            var leftElement = left[index.X * sharedDimensions + i];
-            var rightElement = right[i * rightColumns + index.Y];
-            sum += leftElement * rightElement;
-        }
-
-        output[index.X * rightColumns + index.Y] = sum;
-    }
 
     private static bool CheckResults(Matrix result, Matrix expected)
     {
@@ -83,41 +64,33 @@ internal static class Program
         Console.WriteLine();
     }
 
-    private static bool RunMultiplication(
-        AcceleratorStream stream, Matrix left, Matrix right)
-    {
-        var expected = left * right;
 
-        // Allocate and upload the inputs; the kernel fills the output buffer.
-        using var leftBuffer = stream.Allocate1D((float[])left);
-        using var rightBuffer = stream.Allocate1D((float[])right);
+    private static bool RunSoftmaxRows(AcceleratorStream stream, Matrix input)
+    {
+        var expected = CpuOperations.SoftmaxRows(input);
+
+        using var inputBuffer = stream.Allocate1D((float[])input);
         using var outputBuffer = stream.Allocate1D<float>(expected.Length);
 
-        // Launch one kernel invocation per output element.
         stream.Launch(
-            new Index2D(expected.Rows, expected.Columns),
-            index => MultiplyMatrices(
-                index, left.Columns, right.Columns,
-                leftBuffer.View, rightBuffer.View, outputBuffer.View)
+            new Index1D(input.Rows),
+            index => Kernels.SoftmaxRows(index, input.Columns, inputBuffer.View, outputBuffer.View)
         );
 
         stream.Synchronize();
 
-        var actual = Matrix.FromArray(
-            expected.Rows, expected.Columns, outputBuffer.GetAsArray1D());
+        var actual = Matrix.FromArray(input.Rows, input.Columns, outputBuffer.GetAsArray1D());
 
         if (!CheckResults(actual, expected))
         {
             return false;
         }
 
-        Console.WriteLine($"Shape: {actual.Rows}x{actual.Columns}");
         Console.WriteLine($"Actual:   {string.Join(", ", actual)}");
         Console.WriteLine($"Expected: {string.Join(", ", expected)}");
-        Console.WriteLine();
-        Console.WriteLine($"All {actual.Length} matrix elements match.");
 
         return true;
+
     }
 
     private static void Main()
@@ -130,41 +103,35 @@ internal static class Program
             WriteSection("Selected GPU");
             Console.WriteLine($"GPU: {accelerator.Name} ({GpuRuntime.CompiledBackend})");
 
-            var left = Matrix.FromArray(2, 3,
+            var scores = Matrix.FromArray(2, 3,
             [
                 1, 2, 3,
-                4, 5, 6
-            ]);
-
-            var right = Matrix.FromArray(3, 2,
-            [
-                7, 8,
-                9, 10,
-                11, 12
+                0, 0, 0
             ]);
 
             var stream = accelerator.DefaultStream;
 
-            WriteSection("Matrix multiplication");
-            if (!RunMultiplication(stream, left, right))
+            WriteSection("Softmax Rows");
+
+            if (!RunSoftmaxRows(stream, scores))
             {
                 Environment.ExitCode = 1;
                 return;
             }
 
-            var vector = Matrix.FromArray(3, 1,
+            var largeScores = Matrix.FromArray(1, 3,
             [
-                1,
-                2,
-                3
+                1000, 1001, 1002
             ]);
 
-            WriteSection("Matrix-vector multiplication");
-            if (!RunMultiplication(stream, left, vector))
+            WriteSection("Softmax Rows Large Scores");
+
+            if (!RunSoftmaxRows(stream, largeScores))
             {
                 Environment.ExitCode = 1;
                 return;
             }
+
         }
         catch (InvalidOperationException e)
         {
