@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 710" role="img" aria-labelledby="title desc"><title id="title">Copy one token, or consume a pair</title><desc id="desc">Replacing a,n with 256 in banana: cursor 0 copies b, cursor 1 consumes a,n, cursor 3 consumes a,n, cursor 5 copies a. Output 98,256,256,97. For overlapping a,a in aaa, replacement yields aa,a, never aa,aa.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#172f46"/></marker></defs><rect width="1000" height="710" rx="14" fill="#fbf8f0"/><g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="38" y="48" font-size="30" fill="#172f46" text-anchor="start" font-weight="bold">Copy one token, or consume a pair</text>
+<text x="40" y="96" font-size="23" fill="#167779" text-anchor="start" font-weight="bold">Selected rule: (97, 110) → 256</text>
+<text x="40" y="143" font-size="20" fill="#536475" text-anchor="start" font-weight="bold">Cursor</text>
+<text x="170" y="143" font-size="20" fill="#536475" text-anchor="start" font-weight="bold">Input positions</text>
+<text x="665" y="143" font-size="20" fill="#536475" text-anchor="start" font-weight="bold">Action → output so far</text>
+<text x="65" y="205" font-size="27" fill="#172f46" text-anchor="start" font-weight="bold">0</text>
+<rect x="170" y="168" width="60" height="55" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="200.0" y="204.6" font-size="26" fill="#9b7028" text-anchor="middle" font-weight="bold">b</text>
+<text x="200" y="159" font-size="17" fill="#536475" text-anchor="middle" font-weight="normal">0</text>
+<rect x="242" y="168" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="272.0" y="204.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<text x="272" y="159" font-size="17" fill="#536475" text-anchor="middle" font-weight="normal">1</text>
+<rect x="314" y="168" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="344.0" y="204.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<text x="344" y="159" font-size="17" fill="#536475" text-anchor="middle" font-weight="normal">2</text>
+<rect x="386" y="168" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="416.0" y="204.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<text x="416" y="159" font-size="17" fill="#536475" text-anchor="middle" font-weight="normal">3</text>
+<rect x="458" y="168" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="488.0" y="204.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<text x="488" y="159" font-size="17" fill="#536475" text-anchor="middle" font-weight="normal">4</text>
+<rect x="530" y="168" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="560.0" y="204.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<text x="560" y="159" font-size="17" fill="#536475" text-anchor="middle" font-weight="normal">5</text>
+<text x="665" y="186" font-size="22" fill="#9b7028" text-anchor="start" font-weight="bold">Copy; advance 1</text>
+<text x="665" y="220" font-size="22" fill="#172f46" text-anchor="start" font-weight="normal">[98]</text>
+<text x="65" y="301" font-size="27" fill="#172f46" text-anchor="start" font-weight="bold">1</text>
+<rect x="170" y="264" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="200.0" y="300.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">b</text>
+<rect x="242" y="264" width="60" height="55" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="272.0" y="300.6" font-size="26" fill="#167779" text-anchor="middle" font-weight="bold">a</text>
+<rect x="314" y="264" width="60" height="55" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="344.0" y="300.6" font-size="26" fill="#167779" text-anchor="middle" font-weight="bold">n</text>
+<rect x="386" y="264" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="416.0" y="300.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<rect x="458" y="264" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="488.0" y="300.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<rect x="530" y="264" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="560.0" y="300.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<text x="665" y="282" font-size="22" fill="#167779" text-anchor="start" font-weight="bold">Merge; advance 2</text>
+<text x="665" y="316" font-size="22" fill="#172f46" text-anchor="start" font-weight="normal">[98, 256]</text>
+<text x="65" y="397" font-size="27" fill="#172f46" text-anchor="start" font-weight="bold">3</text>
+<rect x="170" y="360" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="200.0" y="396.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">b</text>
+<rect x="242" y="360" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="272.0" y="396.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<rect x="314" y="360" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="344.0" y="396.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<rect x="386" y="360" width="60" height="55" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="416.0" y="396.6" font-size="26" fill="#167779" text-anchor="middle" font-weight="bold">a</text>
+<rect x="458" y="360" width="60" height="55" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="488.0" y="396.6" font-size="26" fill="#167779" text-anchor="middle" font-weight="bold">n</text>
+<rect x="530" y="360" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="560.0" y="396.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<text x="665" y="378" font-size="22" fill="#167779" text-anchor="start" font-weight="bold">Merge; advance 2</text>
+<text x="665" y="412" font-size="22" fill="#172f46" text-anchor="start" font-weight="normal">[98, 256, 256]</text>
+<text x="65" y="493" font-size="27" fill="#172f46" text-anchor="start" font-weight="bold">5</text>
+<rect x="170" y="456" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="200.0" y="492.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">b</text>
+<rect x="242" y="456" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="272.0" y="492.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<rect x="314" y="456" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="344.0" y="492.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<rect x="386" y="456" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="416.0" y="492.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<rect x="458" y="456" width="60" height="55" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="488.0" y="492.6" font-size="26" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<rect x="530" y="456" width="60" height="55" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="560.0" y="492.6" font-size="26" fill="#9b7028" text-anchor="middle" font-weight="bold">a</text>
+<text x="665" y="474" font-size="22" fill="#9b7028" text-anchor="start" font-weight="bold">Copy; advance 1</text>
+<text x="665" y="508" font-size="22" fill="#172f46" text-anchor="start" font-weight="normal">[98, 256, 256, 97]</text>
+<rect x="40" y="579" width="920" height="95" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="65" y="615" font-size="23" fill="#172f46" text-anchor="start" font-weight="bold">Overlapping counts do not mean overlapping replacements.</text>
+<text x="65" y="652" font-size="23" fill="#172f46" text-anchor="start" font-weight="normal">[a] [a] [a]  →  [aa] [a]   •   Two counted pairs; one replacement.</text>
+</g></svg>

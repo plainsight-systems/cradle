@@ -11,9 +11,9 @@ until it loads real open weights and generates text.
 Named for the "cradle" in Jack Crenshaw's "Let's Build a Compiler!" (1988 to 1995), the starter program his whole
 series grew from.
 
-**Status:** the prologue and lessons 1–4 are published. [Softmax](articles/04-softmax/index.md) adds
-row-wise GPU softmax, a CPU reference, and maximum subtraction to keep large scores numerically stable.
-The matrix multiplication kernel remains in `Kernels` for later lessons. Local experiments have validated
+**Status:** the prologue and lessons 1–5 are published. [Tokens in](articles/05-tokens-in/index.md) builds
+a byte-level BPE codec, learns a vocabulary and merge rules, and round-trips fresh Unicode text.
+The GPU runtime and kernels remain available for later lessons. Local experiments have validated
 C# transformer kernels and a complete small model on Apple Silicon through ILGPU's native Metal backend.
 
 ## Repository layout
@@ -44,16 +44,15 @@ dotnet run --project src/Cradle -c Release --no-build --no-restore
 On Windows, use `python` if that is your installed Python command. Setup fetches and builds the pinned
 ILGPU source and verifies kernel compilation and execution with a temporary CPU check; first use requires
 internet access. Setup prints `Kernel setup verified: CPU, 1031 checked outputs.` The tests require no GPU.
-The application requires a matching GPU and compares row-wise softmax against a CPU reference.
-A successful run checks rows `[1, 2, 3]` and `[0, 0, 0]`, then the large scores `[1000, 1001, 1002]`.
-The first and large-score rows both produce approximately `[0.0900306, 0.2447285, 0.6652410]`;
-the equal-score row produces one third for each element. Each section prints actual and expected values,
-and a failed comparison exits with a nonzero status. Tests also check known probabilities and guard against
-regressing to the overflowing calculation.
+The current application runs tokenization on the CPU. It learns 40 merges from a short paragraph,
+then encodes and decodes fresh text containing unfamiliar words, an accented character, and an emoji.
+A successful run reports 296 vocabulary entries, 101 input bytes, 61 encoded tokens, and
+`Round trip matches: True`. A failed comparison exits with a nonzero status. Tests check exact learned
+IDs, non-overlapping replacements, and Unicode round trips without growing the vocabulary.
 
 Earlier runnable examples remain available at their lesson tags: the greeting-only baseline at `lesson-00`,
-vector addition at `lesson-01`, matrix addition at `lesson-02`, and matrix/matrix-vector multiplication
-at `lesson-03`. The current executable launches softmax; multiplication remains as reusable kernel source.
+vector addition at `lesson-01`, matrix addition at `lesson-02`, matrix/matrix-vector multiplication
+at `lesson-03`, and stable row-wise softmax at `lesson-04`. Those GPU examples require a matching GPU.
 
 The SDK pin is in `global.json`; ILGPU's source revision is in `eng/ILGPU.props`. The setup script uses
 reviewed package lock files for both upstream build dependencies and our projects. See
@@ -61,7 +60,8 @@ reviewed package lock files for both upstream build dependencies and our project
 
 ### Choose the GPU backend
 
-A backend is the GPU API ILGPU uses to compile and run kernels. This compiler revision builds for one
+The lesson-05 tokenizer does not launch GPU kernels. For the GPU operations retained in the cradle,
+a backend is the GPU API ILGPU uses to compile and run kernels. This compiler revision builds for one
 backend at a time. `ILGPUBackend` defaults to `Metal` on Mac and `CUDA` elsewhere. Choose the backend
 supported by your GPU and driver when running, for example:
 
@@ -89,7 +89,8 @@ fresh and repeated kernel builds, builds the actual application for CUDA/ROCm/Op
 CPU-side tests for each build. It finishes by building and testing the platform default. As lessons add
 code and tests, this command continues to check them without requiring a GPU on the CI runner.
 
-GPU execution is a separate check: use the application run command above on suitable hardware. The
+GPU execution is a separate check: run a GPU lesson snapshot on suitable hardware, or use
+`python3 scripts/check_kernel_setup.py --backend Metal` to exercise the integration on a Mac. The
 lesson code has been run on Apple Silicon through Metal; generating kernel code for other backends
 does not establish hardware compatibility. See the [CI runs](https://github.com/plainsight-systems/cradle/actions/workflows/dotnet.yml).
 

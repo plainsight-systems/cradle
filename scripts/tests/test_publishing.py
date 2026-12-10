@@ -278,7 +278,7 @@ publish_assets = {json.dumps(['images/figure.svg'] if images else [])}
         self.assertIn('href="/cradle/lessons/00-test/"', html)
         for file in ("index.html", "lessons/index.html"):
             index = (output / file).read_text()
-            self.assertIn("1 of 18 lessons published", index)
+            self.assertIn("1 of 19 lessons published", index)
             self.assertLess(index.index('href="/cradle/lessons/00-test/"'),
                             index.index('class="lesson-list"'))
         all_html = "".join(p.read_text() for p in output.rglob("*.html"))
@@ -315,7 +315,7 @@ publish_assets = {json.dumps(['images/figure.svg'] if images else [])}
                         "--buildDrafts", "--buildFuture", "--panicOnWarning"], check=True, capture_output=True)
         for file in ("index.html", "lessons/index.html"):
             html = (output / file).read_text()
-            self.assertIn("2 of 18 lessons published", html)
+            self.assertIn("2 of 19 lessons published", html)
             self.assertIn('href="/cradle/lessons/05-test/">Latest: Lesson 5', html)
             self.assertIn('datetime="2020-01-01">1 Jan 2020</time>', html)
             self.assertIn("Read lesson", html)
@@ -325,7 +325,7 @@ publish_assets = {json.dumps(['images/figure.svg'] if images else [])}
             self.assertNotIn('>Draft<', html)
         series = (output / "lessons/index.html").read_text()
         self.assertEqual(series.count('class="lesson-published"'), 2)
-        self.assertEqual(series.count('class="lesson-planned"'), 16)
+        self.assertEqual(series.count('class="lesson-planned"'), 17)
         feed = ET.parse(output / "lessons/index.xml")
         items = feed.findall("./channel/item")
         self.assertEqual([item.findtext("title") for item in items], ["Lesson 5", "Lesson 1"])
@@ -338,8 +338,8 @@ publish_assets = {json.dumps(['images/figure.svg'] if images else [])}
                         "--destination", str(output), "--baseURL", "https://example.org/cradle/",
                         "--cleanDestinationDir", "--panicOnWarning"], check=True, capture_output=True)
         series = (output / "lessons/index.html").read_text()
-        self.assertIn("0 of 18 lessons published", series)
-        self.assertEqual(series.count('class="lesson-planned"'), 18)
+        self.assertIn("0 of 19 lessons published", series)
+        self.assertEqual(series.count('class="lesson-planned"'), 19)
         self.assertNotIn('Latest:', series)
         self.assertEqual(ET.parse(output / 'lessons/index.xml').findall('./channel/item'), [])
 

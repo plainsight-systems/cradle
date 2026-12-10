@@ -26,66 +26,71 @@
   },
   {
     "number": 6,
+    "title": "The model’s vocabulary",
+    "description": "Load a trained vocabulary and match its text-splitting and special-token rules."
+  },
+  {
+    "number": 7,
     "title": "Embeddings",
     "description": "Look up a vector for each token on the GPU."
   },
   {
-    "number": 7,
+    "number": 8,
     "title": "One attention head",
     "description": "Combine projections, a causal mask, and a weighted sum."
   },
   {
-    "number": 8,
+    "number": 9,
     "title": "Many heads",
     "description": "Extend attention to multiple heads and grouped queries."
   },
   {
-    "number": 9,
+    "number": 10,
     "title": "Position",
     "description": "Give queries and keys a sense of position with RoPE."
   },
   {
-    "number": 10,
+    "number": 11,
     "title": "Normalization and residuals",
     "description": "Add RMSNorm and the connections around attention."
   },
   {
-    "number": 11,
+    "number": 12,
     "title": "The gated MLP",
     "description": "Complete our first transformer block."
   },
   {
-    "number": 12,
+    "number": 13,
     "title": "GGUF",
     "description": "Read model weights and load them into GPU buffers."
   },
   {
-    "number": 13,
+    "number": 14,
     "title": "A real block",
     "description": "Check the loaded block against an independent reference."
   },
   {
-    "number": 14,
+    "number": 15,
     "title": "The whole model",
     "description": "Run every block and generate text with greedy decoding."
   },
   {
-    "number": 15,
+    "number": 16,
     "title": "The KV cache",
     "description": "Reuse previous keys and values during generation."
   },
   {
-    "number": 16,
+    "number": 17,
     "title": "Sampling",
     "description": "Add temperature, top-k, and top-p to the generation loop."
   },
   {
-    "number": 17,
+    "number": 18,
     "title": "Quantized weights",
     "description": "Run four-bit weights and examine the tradeoffs."
   },
   {
-    "number": 18,
+    "number": 19,
     "title": "Performance",
     "description": "Measure the engine and improve the kernels we already have."
   }

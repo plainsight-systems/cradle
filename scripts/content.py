@@ -86,7 +86,7 @@ class Article:
         return f"https://andrewphunter.com/writing/{self.meta['personal_slug']}/"
 
 
-def read_article(folder, max_lesson=18):
+def read_article(folder, max_lesson=19):
     no_symlinks(folder)
     source = folder / "index.md"
     no_symlinks(source)

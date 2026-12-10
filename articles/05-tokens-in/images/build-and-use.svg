@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" role="img" aria-labelledby="title desc"><title id="title">Build once. Use the learned pieces.</title><desc id="desc">Training repeatedly counts, selects, registers and replaces pairs, producing a vocabulary and ordered merge rules. Encoding applies these fixed rules to fresh text; decoding expands IDs through the vocabulary and then interprets all bytes as UTF-8.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#172f46"/></marker></defs><rect width="1000" height="680" rx="14" fill="#fbf8f0"/><g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="38" y="48" font-size="30" fill="#172f46" text-anchor="start" font-weight="bold">Build once. Use the learned pieces.</text>
+<text x="40" y="96" font-size="22" fill="#167779" text-anchor="start" font-weight="bold">BUILD</text>
+<text x="40" y="128" font-size="24" fill="#172f46" text-anchor="start" font-weight="normal">Training text → initial byte tokens</text>
+<rect x="40" y="160" width="200" height="65" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="140.0" y="201.25" font-size="25" fill="#167779" text-anchor="middle" font-weight="bold">Count pairs</text>
+<rect x="270" y="160" width="200" height="65" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="370.0" y="201.25" font-size="25" fill="#167779" text-anchor="middle" font-weight="bold">Select pair</text>
+<rect x="500" y="160" width="200" height="65" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="600.0" y="201.25" font-size="25" fill="#167779" text-anchor="middle" font-weight="bold">Register</text>
+<rect x="730" y="160" width="200" height="65" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="830.0" y="201.25" font-size="25" fill="#167779" text-anchor="middle" font-weight="bold">Replace</text>
+<path d="M240 192 L265 192" fill="none" stroke="#172f46" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M470 192 L495 192" fill="none" stroke="#172f46" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M700 192 L725 192" fill="none" stroke="#172f46" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M830 225 V260 H140 V229" fill="none" stroke="#167779" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="500" y="288" font-size="21" fill="#167779" text-anchor="middle" font-weight="normal">Repeat on the updated training tokens</text>
+<rect x="175" y="315" width="650" height="60" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="500.0" y="353.75" font-size="25" fill="#9b7028" text-anchor="middle" font-weight="bold">Vocabulary + ordered merge rules</text>
+<text x="40" y="427" font-size="22" fill="#167779" text-anchor="start" font-weight="bold">USE</text>
+<rect x="40" y="455" width="220" height="65" rx="8" fill="white" stroke="#172f46" stroke-width="2"/>
+<text x="150.0" y="496.25" font-size="25" fill="#172f46" text-anchor="middle" font-weight="bold">Fresh text</text>
+<rect x="390" y="455" width="220" height="65" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="500.0" y="496.25" font-size="25" fill="#167779" text-anchor="middle" font-weight="bold">Token IDs</text>
+<rect x="740" y="455" width="220" height="65" rx="8" fill="white" stroke="#172f46" stroke-width="2"/>
+<text x="850.0" y="496.25" font-size="25" fill="#172f46" text-anchor="middle" font-weight="bold">Recovered text</text>
+<path d="M265 486 L385 486" fill="none" stroke="#172f46" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M615 486 L735 486" fill="none" stroke="#172f46" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="325" y="447" font-size="22" fill="#172f46" text-anchor="middle" font-weight="bold">Encode</text>
+<text x="675" y="447" font-size="22" fill="#172f46" text-anchor="middle" font-weight="bold">Decode</text>
+<text x="325" y="555" font-size="21" fill="#167779" text-anchor="middle" font-weight="normal">Apply fixed rules</text>
+<text x="675" y="555" font-size="21" fill="#167779" text-anchor="middle" font-weight="normal">Look up bytes</text>
+<text x="675" y="587" font-size="21" fill="#167779" text-anchor="middle" font-weight="normal">then decode UTF-8</text>
+<text x="500" y="640" font-size="23" fill="#172f46" text-anchor="middle" font-weight="bold">Encoding and decoding do not grow the codec.</text>
+</g></svg>

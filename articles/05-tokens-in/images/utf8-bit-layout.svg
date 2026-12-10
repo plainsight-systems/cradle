@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 610" role="img" aria-labelledby="title desc"><title id="title">Pack the number 233 into two UTF-8 bytes</title><desc id="desc">For é, code point U+00E9 is decimal 233, binary 11101001. Pad to eleven bits and split into 00011 and 101001. Add prefix 110 to the first group and 10 to the second: 11000011 is 195, 10101001 is 169. Gold prefix bits identify byte roles; teal bits preserve the code point.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#172f46"/></marker></defs><rect width="1000" height="610" rx="14" fill="#fbf8f0"/><g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="38" y="48" font-size="30" fill="#172f46" text-anchor="start" font-weight="bold">Pack the number 233 into two UTF-8 bytes</text>
+<text x="40" y="100" font-size="26" fill="#172f46" text-anchor="start" font-weight="bold">é = U+00E9 = 233 = binary 11101001</text>
+<text x="40" y="146" font-size="23" fill="#536475" text-anchor="start" font-weight="normal">Pad to eleven bits, then split into five and six:</text>
+<rect x="90" y="176" width="320" height="65" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="250.0" y="219.7" font-size="32" fill="#167779" text-anchor="middle" font-weight="bold">00011</text>
+<rect x="560" y="176" width="320" height="65" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="720.0" y="219.7" font-size="32" fill="#167779" text-anchor="middle" font-weight="bold">101001</text>
+<path d="M250 249 L250 262" fill="none" stroke="#172f46" stroke-width="2.5" marker-end="url(#arrow)"/>
+<path d="M720 249 L720 262" fill="none" stroke="#172f46" stroke-width="2.5" marker-end="url(#arrow)"/>
+<text x="250" y="286" font-size="21" fill="#9b7028" text-anchor="middle" font-weight="bold">Add prefix 110</text>
+<text x="720" y="286" font-size="21" fill="#9b7028" text-anchor="middle" font-weight="bold">Add prefix 10</text>
+<rect x="90" y="310" width="38" height="58" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="109.0" y="349.15" font-size="29" fill="#9b7028" text-anchor="middle" font-weight="bold">1</text>
+<rect x="130" y="310" width="38" height="58" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="149.0" y="349.15" font-size="29" fill="#9b7028" text-anchor="middle" font-weight="bold">1</text>
+<rect x="170" y="310" width="38" height="58" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="189.0" y="349.15" font-size="29" fill="#9b7028" text-anchor="middle" font-weight="bold">0</text>
+<rect x="210" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="229.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">0</text>
+<rect x="250" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="269.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">0</text>
+<rect x="290" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="309.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">0</text>
+<rect x="330" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="349.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">1</text>
+<rect x="370" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="389.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">1</text>
+<rect x="560" y="310" width="38" height="58" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="579.0" y="349.15" font-size="29" fill="#9b7028" text-anchor="middle" font-weight="bold">1</text>
+<rect x="600" y="310" width="38" height="58" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="619.0" y="349.15" font-size="29" fill="#9b7028" text-anchor="middle" font-weight="bold">0</text>
+<rect x="640" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="659.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">1</text>
+<rect x="680" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="699.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">0</text>
+<rect x="720" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="739.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">1</text>
+<rect x="760" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="779.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">0</text>
+<rect x="800" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="819.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">0</text>
+<rect x="840" y="310" width="38" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="859.0" y="349.15" font-size="29" fill="#167779" text-anchor="middle" font-weight="bold">1</text>
+<text x="250" y="408" font-size="25" fill="#172f46" text-anchor="middle" font-weight="bold">11000011 = 195 = 0xC3</text>
+<text x="720" y="408" font-size="25" fill="#172f46" text-anchor="middle" font-weight="bold">10101001 = 169 = 0xA9</text>
+<text x="250" y="448" font-size="21" fill="#9b7028" text-anchor="middle" font-weight="normal">110: a two-byte sequence begins</text>
+<text x="720" y="448" font-size="21" fill="#9b7028" text-anchor="middle" font-weight="normal">10: a continuation byte</text>
+<rect x="40" y="487" width="920" height="85" rx="8" fill="white" stroke="#172f46" stroke-width="2"/>
+<text x="65" y="522" font-size="24" fill="#172f46" text-anchor="start" font-weight="bold">Decode: remove the prefixes and join the teal bits.</text>
+<text x="65" y="554" font-size="25" fill="#167779" text-anchor="start" font-weight="normal">00011 + 101001 → 00011101001 → 233 → é</text>
+</g></svg>

@@ -20,7 +20,8 @@ whose path contains spaces, compiles a small kernel, explicitly executes it on t
 outputs. It checks both the first and a repeated build, and verifies that the generated kernel type is
 actually present in the application assembly. It neither changes the application nor requires a GPU.
 The xUnit tests check runtime loading and agreement between the generated kernels and the backend
-recorded for device selection. The application requires a matching GPU and verifies its numerical output.
+recorded for device selection. The current lesson-05 application exercises its byte-level BPE codec on the CPU; earlier GPU lesson
+snapshots require a matching GPU and verify their numerical output.
 
 `Cradle.csproj` imports the kernel build targets and points to the compiler built by setup. `ILGPUBackend`
 defaults to `Metal` on macOS and `CUDA` elsewhere. Override it with `-p:ILGPUBackend=OpenCL` or
@@ -71,7 +72,7 @@ the CPU kernel check), then checks kernel generation, builds the current solutio
 for each of CUDA/ROCm/OpenCL/Metal. The final build and test use the platform default. All commands run
 locally too; their package versions and compiler pin are identical to the application's.
 
-The hosted workflow does not run the GPU application. Validate GPU execution with
+The hosted workflow does not run GPU lesson demonstrations. For a lesson that launches kernels, validate GPU execution with
 `dotnet run --project src/Cradle`, adding the backend property when needed. That is the same execution
 path used in the lesson. Keep numerical checks in the growing program and add CPU-side tests to the test
 project as needed; neither requires a new workflow for each article. Source generation alone does not
@@ -115,7 +116,7 @@ The exporter:
 
 - Accepts only `draft = false` articles dated today or earlier (UTC), with valid starting and completed code tags.
 - Copies `index.md` and only the images named in `publish_assets`. Rejects symlinks and paths escaping the article.
-- Represents the prologue as `lesson = 0` and personal-site `part = 0`; lesson numbering stays 1–18. The personal site labels part zero “Prologue” in its series navigation.
+- Represents the prologue as `lesson = 0` and personal-site `part = 0`; lesson numbering stays 1–19. The personal site labels part zero “Prologue” in its series navigation.
 - Emits native Hugo JSON front matter with the personal site's `series` and `part` fields, Cradle canonical URL, and source repository, article path, and commit revision. The body stays Markdown, with code snapshot links added and portable lesson links resolved to the personal edition. The destination template must honor `canonicalURL` in both the canonical link and `og:url`.
 - For `math = true`, uses the pinned Hugo math renderer to replace formula spans with MathML. Literal fenced/inline code is preserved; the personal edition needs no additional math scripts.
 - Requires the selected source files to be committed before writing. Dry runs may inspect uncommitted edits.

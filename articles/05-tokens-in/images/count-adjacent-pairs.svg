@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 565" role="img" aria-labelledby="title desc"><title id="title">Count every neighboring pair</title><desc id="desc">The cursor at positions 0, 1 and 2 of banana selects b,a then a,n then n,a. Adjacent windows overlap. Across the full sample banana bandana banana, a,n occurs six times, n,a five times, with twenty total pairs.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="#172f46"/></marker></defs><rect width="1000" height="565" rx="14" fill="#fbf8f0"/><g font-family="IBM Plex Sans, Arial, sans-serif">
+<text x="38" y="48" font-size="30" fill="#172f46" text-anchor="start" font-weight="bold">Count every neighboring pair</text>
+<text x="40" y="97" font-size="24" fill="#536475" text-anchor="start" font-weight="normal">Move one position at a time</text>
+<text x="40" y="167" font-size="25" fill="#172f46" text-anchor="start" font-weight="bold">i = 0</text>
+<rect x="180" y="130" width="64" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="212.0" y="168.8" font-size="28" fill="#167779" text-anchor="middle" font-weight="bold">b</text>
+<rect x="256" y="130" width="64" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="288.0" y="168.8" font-size="28" fill="#167779" text-anchor="middle" font-weight="bold">a</text>
+<rect x="332" y="130" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="364.0" y="168.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<rect x="408" y="130" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="440.0" y="168.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<rect x="484" y="130" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="516.0" y="168.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<rect x="560" y="130" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="592.0" y="168.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<text x="700" y="167" font-size="26" fill="#167779" text-anchor="start" font-weight="bold">Count (b, a)</text>
+<text x="40" y="263" font-size="25" fill="#172f46" text-anchor="start" font-weight="bold">i = 1</text>
+<rect x="180" y="226" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="212.0" y="264.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">b</text>
+<rect x="256" y="226" width="64" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="288.0" y="264.8" font-size="28" fill="#167779" text-anchor="middle" font-weight="bold">a</text>
+<rect x="332" y="226" width="64" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="364.0" y="264.8" font-size="28" fill="#167779" text-anchor="middle" font-weight="bold">n</text>
+<rect x="408" y="226" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="440.0" y="264.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<rect x="484" y="226" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="516.0" y="264.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<rect x="560" y="226" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="592.0" y="264.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<text x="700" y="263" font-size="26" fill="#167779" text-anchor="start" font-weight="bold">Count (a, n)</text>
+<text x="40" y="359" font-size="25" fill="#172f46" text-anchor="start" font-weight="bold">i = 2</text>
+<rect x="180" y="322" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="212.0" y="360.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">b</text>
+<rect x="256" y="322" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="288.0" y="360.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<rect x="332" y="322" width="64" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="364.0" y="360.8" font-size="28" fill="#167779" text-anchor="middle" font-weight="bold">n</text>
+<rect x="408" y="322" width="64" height="58" rx="8" fill="#d9eeeb" stroke="#167779" stroke-width="2"/>
+<text x="440.0" y="360.8" font-size="28" fill="#167779" text-anchor="middle" font-weight="bold">a</text>
+<rect x="484" y="322" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="516.0" y="360.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">n</text>
+<rect x="560" y="322" width="64" height="58" rx="8" fill="white" stroke="#788995" stroke-width="2"/>
+<text x="592.0" y="360.8" font-size="28" fill="#788995" text-anchor="middle" font-weight="bold">a</text>
+<text x="700" y="359" font-size="26" fill="#167779" text-anchor="start" font-weight="bold">Count (n, a)</text>
+<rect x="40" y="433" width="920" height="95" rx="8" fill="#efe1ba" stroke="#9b7028" stroke-width="2"/>
+<text x="65" y="469" font-size="24" fill="#172f46" text-anchor="start" font-weight="bold">Across “banana bandana banana”:</text>
+<text x="65" y="505" font-size="24" fill="#172f46" text-anchor="start" font-weight="normal">(a, n): 6   •   (n, a): 5   •   Total adjacent pairs: 20</text>
+</g></svg>

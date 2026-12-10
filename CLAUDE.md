@@ -8,10 +8,11 @@ executable, with GPU use from lesson 1.
 If `CLAUDE.local.md` exists, read it for local working context. That file is ignored by Git and must not be
 committed. Keep machine-specific paths and private editorial material out of tracked files.
 
-The prologue and lessons 1–4 are published. Lesson 4's code adds Matrix.GetRow, a CPU softmax reference,
-and a row-wise GPU softmax kernel with maximum subtraction and a numerical regression test. The accepted
-article is in `articles/04-softmax/`, with six diagrams. Program now demonstrates ordinary and large-score
-softmax; MultiplyMatrices remains in the shared Kernels class for later use. The article explains this
-Program cleanup and kernel extraction.
+The prologue and lessons 1–5 are published. Lesson 5 adds BytePairCodec: learn a byte-level BPE vocabulary
+and ordered merge rules, encode fresh text, and decode the resulting IDs. Program demonstrates a paragraph
+round trip on the CPU; GPU runtime, matrix operations and kernels remain available for later lessons.
+The accepted article is in `articles/05-tokens-in/`, with seven diagrams and tests introduced during extraction.
+`lesson-05` is its runnable code snapshot. Lesson 6 loads a model's vocabulary and tokenizer rules;
+embeddings follows in lesson 7. The planned sequence now contains 19 numbered lessons.
 See [README.md](README.md) for the layout. The local `experiments/` directory is ignored; its programs
 are feasibility references, not the lesson implementation.

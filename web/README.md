@@ -29,7 +29,7 @@ Paths in this list are relative to `web/`; other paths in this README are relati
 
 ## Series and article content
 
-The homepage shows a separate setup prologue and previews the first four lessons and links to `/lessons/`, which shows the complete 18-lesson
+The homepage shows a separate setup prologue and previews the first four lessons and links to `/lessons/`, which shows the complete 19-lesson
 planned sequence, from the first GPU kernel to performance work on the finished engine. Edit titles and outcomes in `web/data/lessons.json`. Planned entries
 do not need placeholder article files.
 
@@ -40,7 +40,7 @@ omitted when no articles have been published. The count and Latest link always c
 including lessons beyond the homepage preview.
 Drafts and future articles do not count as published, including in local previews. No separate status field
 needs to be maintained in the sequence data. The prologue uses `lesson = 0`, appears before the numbered
-roadmap, and is excluded from the 18-lesson publication count. Its planned text lives in `web/data/prologue.json`.
+roadmap, and is excluded from the 19-lesson publication count. Its planned text lives in `web/data/prologue.json`.
 It can be the Latest article once published.
 
 Article text and images live in `articles/`. Build through `scripts/site.py`: it stages selected content before

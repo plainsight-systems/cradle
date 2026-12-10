@@ -5,6 +5,8 @@ This is the authoritative source for "Let's Build a Transformer!". Each installm
 Lesson 2 is published in `02-buffers-and-shapes/`, with runnable, tested increments for building the matrix class.
 Lesson 3 is published in `03-matrix-multiplication/`, with diagrams following the CPU loops and GPU kernel.
 Lesson 4 is published in `04-softmax/`, with six diagrams covering probabilities, the exponential curve, row invocations, and numerical stability.
+Lesson 5 is published in `05-tokens-in/`, with seven diagrams following UTF-8 bytes, vocabulary,
+pair counting, registration, replacement, and repeated training. Tests accompany the codec extraction.
 
 Use TOML front matter, with an explicit draft flag and publication date:
 
@@ -26,7 +28,7 @@ math = false
 
 The date above illustrates the format; choose the actual publication date. No article is created by this example.
 Use `lesson = 0` and folder `00-getting-the-cradle-ready` for the prologue. It has an empty
-`start_tag` and ends at `lesson-00`. It appears before the 18 numbered lessons and does not count toward their
+`start_tag` and ends at `lesson-00`. It appears before the 19 numbered lessons and does not count toward their
 publication total. Name subsequent folders `01-the-cradle`, `02-buffers-and-shapes`, and so on. Titles and dates may change while drafting;
 keep published folder names and `personal_slug` stable. The planned index is in `web/data/lessons.json`; setup text is in `web/data/prologue.json`.
 
