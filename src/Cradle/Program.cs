@@ -1,45 +1,10 @@
-using ILGPU;
-using ILGPU.Runtime;
+using System.Text;
 
 namespace Cradle;
 
 internal static class Program
 {
-
-    private static bool CheckResults(Matrix result, Matrix expected)
-    {
-        const float tolerance = 0.00001f;
-
-        if (result.Rows != expected.Rows ||
-            result.Columns != expected.Columns)
-        {
-            Console.Error.WriteLine(
-                $"Expected {expected.Rows}x{expected.Columns}, " +
-                $"got {result.Rows}x{result.Columns}.");
-            return false;
-        }
-
-        for (int row = 0; row < expected.Rows; row++)
-        {
-            for (int column = 0; column < expected.Columns; column++)
-            {
-                var actualValue = result[row, column];
-                var expectedValue = expected[row, column];
-
-                if (!float.IsFinite(actualValue) ||
-                    !float.IsFinite(expectedValue) ||
-                    MathF.Abs(actualValue - expectedValue) > tolerance)
-                {
-                    Console.Error.WriteLine(
-                        $"Element [{row}, {column}]: " +
-                        $"expected {expectedValue}, got {actualValue}.");
-                    return false;
-                }
-            }
-        }
-
-        return true;
-    }
+    private const string RoundTripMismatch = "Decoded text does not match the input.";
 
     private static void WriteSection(string title)
     {
@@ -64,74 +29,39 @@ internal static class Program
         Console.WriteLine();
     }
 
-
-    private static bool RunSoftmaxRows(AcceleratorStream stream, Matrix input)
-    {
-        var expected = CpuOperations.SoftmaxRows(input);
-
-        using var inputBuffer = stream.Allocate1D((float[])input);
-        using var outputBuffer = stream.Allocate1D<float>(expected.Length);
-
-        stream.Launch(
-            new Index1D(input.Rows),
-            index => Kernels.SoftmaxRows(index, input.Columns, inputBuffer.View, outputBuffer.View)
-        );
-
-        stream.Synchronize();
-
-        var actual = Matrix.FromArray(input.Rows, input.Columns, outputBuffer.GetAsArray1D());
-
-        if (!CheckResults(actual, expected))
-        {
-            return false;
-        }
-
-        Console.WriteLine($"Actual:   {string.Join(", ", actual)}");
-        Console.WriteLine($"Expected: {string.Join(", ", expected)}");
-
-        return true;
-
-    }
-
     private static void Main()
     {
         try
         {
-            using var gpu = GpuRuntime.Create();
-            var accelerator = gpu.Accelerator;
+            const string trainingText =
+                "The cat sat by the window. The cat watched the birds in the garden. " +
+                "The birds sang in the morning, and the cat listened. " +
+                "In the evening, the cat returned to the window and watched the garden again.";
+            const int mergeCount = 40;
 
-            WriteSection("Selected GPU");
-            Console.WriteLine($"GPU: {accelerator.Name} ({GpuRuntime.CompiledBackend})");
+            WriteSection("Train the codec");
+            Console.WriteLine($"Training text: {trainingText}");
+            var codec = BytePairCodec.Train(trainingText, mergeCount);
+            Console.WriteLine($"Vocabulary size: {codec.VocabularySize}");
 
-            var scores = Matrix.FromArray(2, 3,
-            [
-                1, 2, 3,
-                0, 0, 0
-            ]);
+            WriteSection("Encode and decode fresh text");
+            const string input =
+                "The cat watched a butterfly in the garden. " +
+                "At the café, a musician played while the birds sang. 🐈";
+            Console.WriteLine($"Input text: {input}");
 
-            var stream = accelerator.DefaultStream;
+            var encodedTokens = codec.Encode(input);
+            Console.WriteLine($"UTF-8 byte count: {Encoding.UTF8.GetByteCount(input)}");
+            Console.WriteLine($"Encoded token count: {encodedTokens.Length}");
+            Console.WriteLine($"Encoded token IDs: {string.Join(", ", encodedTokens)}");
 
-            WriteSection("Softmax Rows");
-
-            if (!RunSoftmaxRows(stream, scores))
+            var decodedText = codec.Decode(encodedTokens);
+            Console.WriteLine($"Decoded text: {decodedText}");
+            Console.WriteLine($"Round trip matches: {decodedText == input}");
+            if (decodedText != input)
             {
-                Environment.ExitCode = 1;
-                return;
+                throw new InvalidOperationException(RoundTripMismatch);
             }
-
-            var largeScores = Matrix.FromArray(1, 3,
-            [
-                1000, 1001, 1002
-            ]);
-
-            WriteSection("Softmax Rows Large Scores");
-
-            if (!RunSoftmaxRows(stream, largeScores))
-            {
-                Environment.ExitCode = 1;
-                return;
-            }
-
         }
         catch (InvalidOperationException e)
         {

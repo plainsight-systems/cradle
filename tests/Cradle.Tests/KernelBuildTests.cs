@@ -17,7 +17,8 @@ public class KernelBuildTests
             .Where(type => typeof(ICompiledKernelKind).IsAssignableFrom(type))
             .ToArray();
 
-        Assert.NotEmpty(kernels);
+        // CPU-only demonstrations may have no launch sites. check_kernel_setup.py
+        // separately requires a generated kernel to verify the compiler wiring.
         foreach (var kernel in kernels)
         {
             var backend = kernel.GetProperty("GeneralAcceleratorType",
