@@ -78,6 +78,28 @@ path used in the lesson. Keep numerical checks in the growing program and add CP
 project as needed; neither requires a new workflow for each article. Source generation alone does not
 validate a GPU driver or native kernel execution.
 
+## Download the lesson 6 tokenizer
+
+```sh
+python3 scripts/download_tokenizer.py
+```
+
+On Windows, use `python` if that is your installed Python command. The script uses only the Python
+standard library. It downloads `tokenizer.json`, `tokenizer_config.json`, and `LICENSE` from
+[Qwen/Qwen3-0.6B at the pinned revision](https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca)
+into the ignored `models/qwen3-0.6b/` directory. These are tokenizer data, not model weights.
+
+Each file has a pinned SHA-256 hash in the script. Rerunning verifies and reuses matching files;
+an existing file with a different hash is left untouched and reported as an error. Downloads are
+checked before being moved into place. Use `--output-dir /path/to/directory` for another destination.
+
+For manual downloads, open the pinned repository link above, select each of the three files, and use
+its **download** link. Use the actual file download, not the Git LFS pointer shown by a raw Git view.
+Save the files together, then run the script against that directory to verify their hashes.
+
+The lesson links to this helper as a convenience. Writing a downloader is outside the article's
+teaching sequence; the C# tokenizer will read the original downloaded JSON files directly.
+
 ## Site requirements
 
 
